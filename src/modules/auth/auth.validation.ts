@@ -7,3 +7,8 @@ export const signupSchema =z.object({
     password: z.string().trim().min(6,"password must be at least 6 cerecters").max(72,"password must be at most 72 cerecters"),
     role: z.enum(["attendee", "organizer"]).default("attendee")
 })
+
+export const  loginSchema = z.object({
+    email,
+    password: z.string().min(1,"Password is required")
+})

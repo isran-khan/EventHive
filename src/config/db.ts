@@ -1,5 +1,8 @@
+import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
 import { Pool } from "pg";
 import config from ".";
+
+setDefaultAutoSelectFamilyAttemptTimeout(2000);
 
 export const pool = new Pool({
 connectionString: config.database_url,
