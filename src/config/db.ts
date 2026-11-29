@@ -6,7 +6,8 @@ setDefaultAutoSelectFamilyAttemptTimeout(2000);
 
 export const pool = new Pool({
 connectionString: config.database_url,
-ssl:{rejectUnauthorized: false}
+ssl:{rejectUnauthorized  : false}
+
 })
 
 export const initDB = async () => {
