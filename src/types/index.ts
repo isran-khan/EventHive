@@ -1,1 +1,1 @@
-export type UserRole = "attendee | organizer";
+export type UserRole = "attendee" | "organizer";
