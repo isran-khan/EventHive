@@ -6,8 +6,8 @@ A modular backend for managing community events and ticket reservations with sea
 
 | | |
 | --- | --- |
-| Live API | https://YOUR-APP.onrender.com |
-| GitHub | https://github.com/badsha-11/eventhive-api |
+| Live API | https://eventhive-tawny.vercel.app/ |
+| GitHub | | GitHub | https://github.com/isran-khan/EventHive ||
 | Interview video | https://drive.google.com/drive/folders/1CiIFNZClKGj88XjTd0TGltzINXcizcLQ?usp=sharing |
 
 ## Tech Stack
@@ -50,7 +50,7 @@ src/
 Requires Node.js 22 or 24 and a PostgreSQL database.
 
 ```bash
-git clone https://github.com/badsha-11/eventhive-api.git
+git clone badsha-11/eventhive-api.git ও cd eventhive-api
 cd eventhive-api
 npm install
 cp .env.example .env     # then fill in the values
