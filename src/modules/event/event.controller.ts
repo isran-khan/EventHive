@@ -1,23 +1,12 @@
-import type {
-  NextFunction,
-  Request,
-  Response,
-} from "express";
+import type { NextFunction, Request, Response } from "express";
 
 import parseId from "../../utils/parseId";
 import sendResponse from "../../utils/sendResponse";
 import { eventService } from "./event.service";
 
-const createEvent = async (
-  req: Request,
-  res: Response,
-  next: NextFunction,
-) => {
+const createEvent = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const result = await eventService.createEventIntoDB(
-      req.body,
-      req.user!.id,
-    );
+    const result = await eventService.createEventIntoDB(req.body, req.user!.id);
 
     sendResponse(res, {
       statusCode: 201,
@@ -53,11 +42,7 @@ const getAllEvents = async (
   }
 };
 
-const getSingleEvent = async (
-  req: Request,
-  res: Response,
-  next: NextFunction,
-) => {
+const getSingleEvent = async (req: Request,res: Response,next: NextFunction,) => {
   try {
     const result = await eventService.getSingleEventFromDB(
       parseId(req.params.id),
@@ -74,8 +59,43 @@ const getSingleEvent = async (
   }
 };
 
+const updateEvent = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const result = await eventService.updateEventIntoDB(
+      parseId(req.params.id),
+      req.user!.id,
+      req.body,
+    );
+    sendResponse(res, {
+      statusCode: 200,
+      success: true,
+      message: "Event updated successfully",
+      data: result,
+    });
+  } catch (error: unknown) {
+    next(error);
+  }
+};
+
+const deleteEvent = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    await eventService.deleteEventFromDB(parseId(req.params.id), req.user!.id);
+
+    sendResponse(res, {
+      statusCode: 200,
+      success: true,
+      message: "Event deleted successfully",
+      data: null,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const eventController = {
   createEvent,
   getAllEvents,
   getSingleEvent,
+  updateEvent,
+  deleteEvent,
 };
